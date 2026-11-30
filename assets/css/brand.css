@@ -251,3 +251,6 @@
 @media (max-width: 899px) { .pp-js { height: 320vh; } }
 .pp-shadow { pointer-events: none; }
 .pp-js .pp-shadow { opacity: .55; }
+
+.pp-js { height: 480vh; }
+@media (max-width: 899px) { .pp-js { height: 400vh; } }

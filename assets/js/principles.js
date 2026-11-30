@@ -187,6 +187,7 @@
   }
 
   /* ---------- driver ---------- */
+  var MAXV = 0.28;                                     // max progress per second
   var cur = null, tgt = 0, pe = 0, running = false, last = 0;
   function measure() {
     var r = sec.getBoundingClientRect(), range = sec.offsetHeight - vh;
@@ -204,8 +205,13 @@
     var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
     if (cur === null) cur = tgt;
     var d = tgt - cur;
-    // frame-time aware smoothing (~90 ms time constant) — same feel at 60 and 120 Hz
-    cur = Math.abs(d) < 0.0004 ? tgt : cur + d * (1 - Math.exp(-dt / 0.09));
+    // Inertia: follow the scroll position with a ~0.3 s time constant (frame-time aware),
+    // and cap the playback speed so a fast flick can never skip scenes -- the sequence
+    // always plays out at a readable pace, then settles gently.
+    var step = d * (1 - Math.exp(-dt / 0.3));
+    var cap = MAXV * dt;
+    step = Math.max(-cap, Math.min(cap, step));
+    cur = Math.abs(d) < 0.0004 ? tgt : cur + step;
     render(cur);
     if (cur !== tgt) requestAnimationFrame(frame); else { running = false; last = 0; }
   }
