@@ -14,7 +14,7 @@
   var title = $('.pp-title'), words = $$('.pp-w > span'), stage = $('.pp-stage');
   var dies = $$('.pp-die'), dieUp = $('.pp-die-up'), dims = [$('.pp-dim'), $('.pp-dim-txt')];
   var partG = $('.pp-partg'), sheen = $('.pp-sheen'), wire = id('ppWire'), flash = id('ppFlash');
-  var notes = $$('.pp-note'), outro = $('.pp-outro'), sub = $('.pp-sub'), nxt = $('.pp-next'), drop = $('.pp-drop');
+  var shadow = id('ppShadow'), notes = $$('.pp-note'), outro = $('.pp-outro'), sub = $('.pp-sub'), nxt = $('.pp-next'), drop = $('.pp-drop');
   var mk = [id('ppm0'), id('ppm1'), id('ppm2')], ln = [id('ppl0'), id('ppl1'), id('ppl2')];
   var F = [id('pf0'), id('pf1'), id('pf2'), id('pf3'), id('pf4'), id('pfE'), id('pfF')];
   var HO = [id('ph0'), id('ph1'), id('ph2')], CL = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return id('ppc' + i); });
@@ -133,7 +133,8 @@
     var s = descent * descent * (2 - descent);             // accelerate, then brake at contact
     s = Math.pow(descent, 2.1);
     var retract = ease(seg(p, 0.61, 0.69));
-    var ty = -96 * (1 - s) - 96 * retract;
+    var lift = bump(p, 0.44, 0.465, 0.485) * 6;            // press rises slightly before it drops
+    var ty = -96 * (1 - s) - 96 * retract - lift;
     dieUp.style.transform = 'translate(0,' + ty.toFixed(1) + 'px)';
 
     var form = clamp(((96 * s) - 14) / 82, 0, 1);          // metal follows the punch once touched
@@ -144,6 +145,11 @@
 
     flash.style.opacity = (0.95 * bump(p, 0.572, 0.585, 0.605)).toFixed(3);
     flash.setAttribute('r', (28 + 30 * seg(p, 0.572, 0.6)).toFixed(1));
+
+    if (shadow) {                                           // ground shadow follows what is on stage
+      var sh = ease(seg(p, 0.69, 0.76));
+      shadow.setAttribute('rx', lerp(290, 150, sh).toFixed(1)); shadow.setAttribute('cy', lerp(428, 392, sh).toFixed(1));
+    }
 
     var gx = -300 + ease(seg(p, 0.69, 0.80)) * 1100;       // light sweeps over the finished metal
     sheen.setAttribute('transform', 'translate(' + gx.toFixed(0) + ' 0) skewX(-22)');

@@ -193,3 +193,8 @@
 
 .pp-js .pp-stage { top: 56%; width: min(92vw, 820px); }
 @media (max-width: 899px) { .pp-js .pp-stage { top: 42%; } }
+
+.pp-js { height: 390vh; }
+@media (max-width: 899px) { .pp-js { height: 320vh; } }
+.pp-shadow { pointer-events: none; }
+.pp-js .pp-shadow { opacity: .55; }
