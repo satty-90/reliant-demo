@@ -220,3 +220,8 @@
 
 .pp-lines { display: none; }
 .pp-js .pp-lines { display: inline; }
+
+.pp-drop { display: none; }
+.pp-js .pp-drop { display: block; position: absolute; left: 50%; bottom: 0; width: 2px; height: 16vh; transform: translateX(-50%) scaleY(0); transform-origin: top; background: linear-gradient(to bottom, #2E7BE0, rgba(46,123,224,0)); }
+.pp-js { height: 560vh; }
+@media (max-width: 899px) { .pp-js { height: 470vh; } }
