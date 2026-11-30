@@ -38,7 +38,7 @@
     <!-- Google Fonts -->
     <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.min.css?v=20261130b">
+    <link rel="stylesheet" href="assets/css/site.min.css?v=20261130c">
     <!-- External Custom CSS -->
     <link rel="stylesheet" href="assets/css/tailwind.css?v=20261102b">
     <link rel="stylesheet" href="assets/css/motion.css?v=20261124">
@@ -290,75 +290,73 @@
     </h2>
 
     <div class="pp-stage">
-      <svg class="pp-svg" viewBox="0 0 800 440" role="img" aria-label="A flat steel sheet being formed into a hat-shaped stamped component by a press">
+      <svg class="pp-svg" viewBox="0 0 800 440" role="img" aria-label="A flat steel sheet being formed by a stamping press into a finished channel-shaped bracket">
         <defs>
-          <linearGradient id="ppSteel" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#aab3c0"/><stop offset="1" stop-color="#6d7684"/>
-          </linearGradient>
-          <linearGradient id="ppDie" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a2e35"/><stop offset="1" stop-color="#17191d"/>
-          </linearGradient>
-          <linearGradient id="ppSheen" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="-50" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </linearGradient>
+          <linearGradient id="ppFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8edf3"/><stop offset=".5" stop-color="#9aa4b2"/><stop offset="1" stop-color="#5b6572"/></linearGradient>
+          <linearGradient id="ppDieF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3137"/><stop offset="1" stop-color="#181a1e"/></linearGradient>
+          <linearGradient id="ppSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="ppFlashG"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".4" stop-color="#9cc3ff" stop-opacity=".55"/><stop offset="1" stop-color="#2E7BE0" stop-opacity="0"/></radialGradient>
+          <clipPath id="ppFacesClip"><path id="ppc0" d="M230 244 L300 244 L364 210 L294 210 Z"/><path id="ppc1" d="M300 244 L325 326 L389 292 L364 210 Z"/><path id="ppc2" d="M325 326 L475 326 L539 292 L389 292 Z"/><path id="ppc3" d="M475 326 L500 244 L564 210 L539 292 Z"/><path id="ppc4" d="M500 244 L570 244 L634 210 L564 210 Z"/><path id="ppc5" d="M570 244 L634 210 L634 222 L570 256 Z"/><path id="ppc6" d="M230 244 L300 244 L325 326 L475 326 L500 244 L570 244 L570 256 L500 256 L475 338 L325 338 L300 256 L230 256 Z"/></clipPath>
         </defs>
 
-        <!-- blueprint dimension lines -->
+        <!-- blueprint dimensions -->
         <g class="pp-dim" fill="none" stroke="#2E7BE0" stroke-width="1">
-          <path d="M230 214 V196 M570 214 V196 M230 204 H570" />
-          <path d="M230 204 l10 -4 v8 z M570 204 l-10 -4 v8 z" fill="#2E7BE0" stroke="none"/>
-          <path d="M612 250 H636 M612 330 H636 M624 250 V330" />
-          <path d="M624 250 l-4 10 h8 z M624 330 l-4 -10 h8 z" fill="#2E7BE0" stroke="none"/>
-          <path d="M162 250 H190 M176 250 V262 M162 262 H190" stroke-dasharray="2 3"/>
+          <path d="M230 240 V172 M570 240 V172 M230 180 H570"/>
+          <path d="M230 180 l10 -4 v8 z M570 180 l-10 -4 v8 z" fill="#2E7BE0" stroke="none"/>
+          <path d="M576 244 H680 M482 326 H680 M672 244 V326"/>
+          <path d="M672 244 l-4 10 h8 z M672 326 l-4 -10 h8 z" fill="#2E7BE0" stroke="none"/>
         </g>
-        <g class="pp-dim-txt" fill="#6f9fe0" font-size="13" text-anchor="middle">
-          <text x="400" y="190">A</text>
-          <text x="650" y="294">B</text>
-          <text x="176" y="282">t</text>
-        </g>
+        <g class="pp-dim-txt" fill="#6f9fe0" font-size="13" text-anchor="middle"><text x="400" y="170">A</text><text x="692" y="290">B</text></g>
 
         <!-- lower die -->
         <g class="pp-die pp-die-low">
-          <path d="M150 256 L298 256 L323 338 L477 338 L502 256 L650 256 L650 420 L150 420 Z" fill="url(#ppDie)" stroke="#3a4049" stroke-width="1.5"/>
+          <path d="M323 338 L477 338 L541 304 L387 304 Z" fill="#14161a"/>
+          <path d="M298 256 L323 338 L387 304 L362 222 Z" fill="#1b1e23"/>
+          <path d="M150 256 L298 256 L362 222 L214 222 Z" fill="#363b43"/>
+          <path d="M502 256 L650 256 L714 222 L566 222 Z" fill="#363b43"/>
+          <path d="M650 256 L714 222 L714 386 L650 420 Z" fill="#202328"/>
+          <path d="M150 256 L298 256 L323 338 L477 338 L502 256 L650 256 L650 420 L150 420 Z" fill="url(#ppDieF)"/>
+          <path d="M150 256 L298 256 L323 338 L477 338 L502 256 L650 256" fill="none" stroke="#4a515b" stroke-width="1.5"/>
         </g>
 
-        <!-- blueprint outline of finished part (draws itself) -->
-        <path class="pp-outline" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="#2E7BE0" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
+        <!-- the sheet / finished part (faces shaded in JS) -->
+        <g class="pp-partg">
+          <path id="pf3" d="M475 326 L500 244 L564 210 L539 292 Z" fill="rgb(101,108,119)" stroke="rgba(255,255,255,.28)" stroke-width="0.8"/><path id="pf2" d="M325 326 L475 326 L539 292 L389 292 Z" fill="rgb(225,230,237)" stroke="rgba(255,255,255,.28)" stroke-width="0.8"/><path id="pf1" d="M300 244 L325 326 L389 292 L364 210 Z" fill="rgb(206,211,219)" stroke="rgba(255,255,255,.28)" stroke-width="0.8"/><path id="pf0" d="M230 244 L300 244 L364 210 L294 210 Z" fill="rgb(225,230,237)" stroke="rgba(255,255,255,.28)" stroke-width="0.8"/><path id="pf4" d="M500 244 L570 244 L634 210 L564 210 Z" fill="rgb(225,230,237)" stroke="rgba(255,255,255,.28)" stroke-width="0.8"/><path id="pfE" d="M570 244 L634 210 L634 222 L570 256 Z" fill="rgb(115,122,132)"/>
+          <path id="pfF" fill="url(#ppFront)" d="M230 244 L300 244 L325 326 L475 326 L500 244 L570 244 L570 256 L500 256 L475 338 L325 338 L300 256 L230 256 Z" stroke="rgba(255,255,255,.5)" stroke-width="0.8"/>
+          <ellipse id="ph0" rx="10" ry="4.6" cx="297" cy="227" fill="#0d0f12" stroke="rgba(255,255,255,.35)" stroke-width="1"/><ellipse id="ph1" rx="10" ry="4.6" cx="567" cy="227" fill="#0d0f12" stroke="rgba(255,255,255,.35)" stroke-width="1"/><ellipse id="ph2" rx="26" ry="5.6" cx="432" cy="309" fill="#0d0f12" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+        </g>
+        <g clip-path="url(#ppFacesClip)"><rect class="pp-sheen" x="0" y="120" width="120" height="300" fill="url(#ppSheen)" transform="translate(-300 0) skewX(-22)"/></g>
 
-        <!-- the sheet -> formed part -->
-        <path class="pp-part" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="url(#ppSteel)" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt"/>
-        <path class="pp-sheen" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="url(#ppSheen)" stroke-width="12" stroke-linejoin="round"/>
+        <!-- blueprint wireframe of the same part -->
+        <path class="pp-wire" id="ppWire" fill="none" stroke="#2E7BE0" stroke-width="1.6" stroke-linejoin="round" pathLength="1" d="M230 244 L300 244 L325 326 L475 326 L500 244 L570 244 M294 210 L364 210 L389 292 L539 292 L564 210 L634 210 M230 244 L294 210 M300 244 L364 210 M325 326 L389 292 M475 326 L539 292 M500 244 L564 210 M570 244 L634 210"/>
 
         <!-- upper die / punch -->
         <g class="pp-die pp-die-up">
-          <path d="M150 90 L650 90 L650 244 L502 244 L477 322 L323 322 L298 244 L150 244 Z" fill="url(#ppDie)" stroke="#3a4049" stroke-width="1.5"/>
-          <rect x="150" y="90" width="500" height="26" fill="#1e2127" stroke="#3a4049" stroke-width="1.5"/>
+          <path d="M150 130 L650 130 L714 96 L214 96 Z" fill="#3a3f47"/>
+          <path d="M650 130 L714 96 L714 210 L650 244 Z" fill="#202328"/>
+          <path d="M150 130 L650 130 L650 244 L500 244 L475 326 L325 326 L300 244 L150 244 Z" fill="url(#ppDieF)"/>
+          <path d="M150 130 L650 130 L650 154 L150 154 Z" fill="#262a30"/>
+          <path d="M150 244 L300 244 L325 326 L475 326 L500 244 L650 244" fill="none" stroke="#4a515b" stroke-width="1.5"/>
         </g>
 
-        <!-- principle markers -->
-        <g class="pp-marks">
-          <circle class="pp-mk" data-i="0" cx="262" cy="250" r="6"/>
-          <circle class="pp-mk" data-i="1" cx="400" cy="336" r="6"/>
-          <circle class="pp-mk" data-i="2" cx="538" cy="250" r="6"/>
-        </g>
-        <!-- connector lines -->
+        <circle class="pp-flash" id="ppFlash" r="40" fill="url(#ppFlashG)"/>
+
+        <g class="pp-marks"><circle class="pp-mk" id="ppm0" r="6" cx="297" cy="227"/><circle class="pp-mk" id="ppm1" r="6" cx="400" cy="332"/><circle class="pp-mk" id="ppm2" r="6" cx="567" cy="227"/></g>
         <g class="pp-lines" fill="none" stroke="#2E7BE0" stroke-width="1.5" stroke-linejoin="round">
-          <path class="pp-ln" data-i="0" d="M262 250 L205 185 H20"  pathLength="1"/>
-          <path class="pp-ln" data-i="1" d="M400 336 V392"          pathLength="1"/>
-          <path class="pp-ln" data-i="2" d="M538 250 L595 185 H780" pathLength="1"/>
+          <path class="pp-ln" id="ppl0" pathLength="1" d="M297 227 L267 205 H20"/><path class="pp-ln" id="ppl1" pathLength="1" d="M400 332 V396"/><path class="pp-ln" id="ppl2" pathLength="1" d="M567 227 L597 205 H780"/>
         </g>
       </svg>
 
       <ol class="pp-notes">
-        <li class="pp-note pp-n0" data-i="0"><span class="tech">01 / Reliability</span><b>Consistency you can build on.</b></li>
-        <li class="pp-note pp-n1" data-i="1"><span class="tech">02 / Flexibility</span><b>Built around your requirements.</b></li>
-        <li class="pp-note pp-n2" data-i="2"><span class="tech">03 / Capability</span><b>More manufacturing capability under one roof.</b></li>
+        <li class="pp-note pp-n0"><span class="tech">01 / Reliability</span><b>Consistency you can build on.</b></li>
+        <li class="pp-note pp-n1"><span class="tech">02 / Flexibility</span><b>Built around your requirements.</b></li>
+        <li class="pp-note pp-n2"><span class="tech">03 / Capability</span><b>More manufacturing capability under one roof.</b></li>
       </ol>
     </div>
 
     <div class="pp-outro">
       <p class="pp-sub">Different requirements. Different challenges. One manufacturing partner.</p>
-      <p class="pp-next">How we make it happen.</p>
+      <p class="pp-next">From engineering to production.</p>
     </div>
 
     <i class="pp-drop" aria-hidden="true"></i>
@@ -895,7 +893,7 @@
   </footer>
 
 <script src="assets/js/videos.js?v=20261129"></script>
-<script src="assets/js/principles.js?v=20261130b" defer></script>
+<script src="assets/js/principles.js?v=20261130c" defer></script>
 <script src="assets/js/home-form.js?v=20261102b" defer></script>
 <script src="assets/js/site.js?v=20261102b" defer></script>
 <script src="assets/js/motion.js?v=20261117a" defer></script>

@@ -172,3 +172,24 @@
 .pp-js .pp-drop { display: block; position: absolute; left: 50%; bottom: 0; width: 2px; height: 16vh; transform: translateX(-50%) scaleY(0); transform-origin: top; background: linear-gradient(to bottom, #2E7BE0, rgba(46,123,224,0)); }
 .pp-js { height: 560vh; }
 @media (max-width: 899px) { .pp-js { height: 470vh; } }
+
+/* ===== Principles v2 overrides ===== */
+.pp-wire, .pp-flash { display: none; }
+.pp-sheen { opacity: 0; }
+.pp-js .pp-wire { display: block; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pp-js .pp-flash { display: block; opacity: 0; pointer-events: none; }
+.pp-js .pp-sheen { opacity: 0; }
+.pp-js .pp-partg { opacity: 0; }
+.pp-js { height: 420vh; }
+.pp-note .tech { font-size: 13px !important; }
+@media (max-width: 899px) { .pp-js { height: 330vh; } }
+@media (min-width: 900px) {
+  .pp-js .pp-note { width: 27%; }
+  .pp-js .pp-n0 { left: 2.5%; bottom: calc(53.4% + 10px); }
+  .pp-js .pp-n2 { right: 2.5%; bottom: calc(53.4% + 10px); text-align: right; }
+  .pp-js .pp-n1 { top: calc(90% + 12px); width: 40%; margin-left: -20%; }
+  .pp-js .pp-note b { font-size: 22px; }
+}
+
+.pp-js .pp-stage { top: 56%; width: min(92vw, 820px); }
+@media (max-width: 899px) { .pp-js .pp-stage { top: 42%; } }

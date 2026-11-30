@@ -1,131 +1,214 @@
-/* Partnership Principles — scroll-driven "Engineering in Motion" sequence.
-   Plain JS (no libraries, CSP-safe). Falls back to a static section when
-   reduced motion is requested or anything is missing. */
+/* Partnership Principles — "Engineering in Motion" v2
+   Scroll-driven, plain JS + SVG (no libraries, CSP-safe).
+   Scenes are independent functions of progress p (0..1):
+     title -> design (wireframe) -> press (sheet, die, impact) -> principles -> handover.
+   Static (finished-part) fallback for reduced motion. */
 (function () {
   'use strict';
   var sec = document.getElementById('principles');
   if (!sec) return;
-  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (rm && rm.matches) return;
+  var $ = function (s) { return sec.querySelector(s); };
+  var $$ = function (s) { return [].slice.call(sec.querySelectorAll(s)); };
+  var id = function (x) { return document.getElementById(x); };
 
-  var $ = function (s, r) { return (r || sec).querySelector(s); };
-  var title = $('.pp-title'), words = [].slice.call(sec.querySelectorAll('.pp-w > span'));
-  var stage = $('.pp-stage'), outline = $('.pp-outline'), part = $('.pp-part'), sheen = $('.pp-sheen');
-  var dies = [].slice.call(sec.querySelectorAll('.pp-die')), dieUp = $('.pp-die-up');
-  var dims = [$('.pp-dim'), $('.pp-dim-txt')];
-  var marks = [].slice.call(sec.querySelectorAll('.pp-mk')), lines = [].slice.call(sec.querySelectorAll('.pp-ln'));
-  var notes = [].slice.call(sec.querySelectorAll('.pp-note'));
-  var outro = $('.pp-outro'), sub = $('.pp-sub'), nxt = $('.pp-next');
-  var grad = document.getElementById('ppSheen'), drop = $('.pp-drop');
-  if (!title || !stage || !outline || !part || !dieUp) return;
+  var title = $('.pp-title'), words = $$('.pp-w > span'), stage = $('.pp-stage');
+  var dies = $$('.pp-die'), dieUp = $('.pp-die-up'), dims = [$('.pp-dim'), $('.pp-dim-txt')];
+  var partG = $('.pp-partg'), sheen = $('.pp-sheen'), wire = id('ppWire'), flash = id('ppFlash');
+  var notes = $$('.pp-note'), outro = $('.pp-outro'), sub = $('.pp-sub'), nxt = $('.pp-next'), drop = $('.pp-drop');
+  var mk = [id('ppm0'), id('ppm1'), id('ppm2')], ln = [id('ppl0'), id('ppl1'), id('ppl2')];
+  var F = [id('pf0'), id('pf1'), id('pf2'), id('pf3'), id('pf4'), id('pfE'), id('pfF')];
+  var HO = [id('ph0'), id('ph1'), id('ph2')], CL = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return id('ppc' + i); });
+  if (!title || !stage || !partG || !wire || !dieUp || F.some(function (x) { return !x; })) return;
 
-  var FLAT = [[160, 250], [300, 250], [330, 250], [470, 250], [500, 250], [640, 250]];
-  var FORM = [[230, 250], [300, 250], [325, 330], [475, 330], [500, 250], [570, 250]];
-
+  /* ---------- geometry (viewBox units) ---------- */
+  var DX = 64, DY = -34, T = 12;                       // extrusion depth vector, sheet thickness
+  var FLAT = [[160, 244], [300, 244], [330, 244], [470, 244], [500, 244], [640, 244]];
+  var FORM = [[230, 244], [300, 244], [325, 326], [475, 326], [500, 244], [570, 244]];
+  var LIGHT = [0.5, -0.86];
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
   var ease = function (t) { return t * t * (3 - 2 * t); };
-  var mq = window.matchMedia('(max-width: 899px)');
+  var bump = function (p, a, b, c) { return ease(seg(p, a, b)) * (1 - ease(seg(p, b, c))); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var n1 = function (v) { return (Math.round(v * 10) / 10); };
+  var pt = function (x, y) { return n1(x) + ' ' + n1(y); };
 
-  var vh = window.innerHeight, ticking = false, cur = null, tgt = 0, pe = 0;
+  function shade(k) {
+    var c0 = [62, 70, 82], c1 = [238, 243, 249];
+    k = clamp(k, 0, 1.1);
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(clamp(lerp(c0[i], c1[i], k), 0, 255)); }).join(',') + ')';
+  }
 
-  function pathAt(t) {
-    var d = '';
-    for (var i = 0; i < 6; i++) {
-      d += (i ? ' L' : 'M') + (FLAT[i][0] + (FORM[i][0] - FLAT[i][0]) * t).toFixed(1) + ' ' + (FLAT[i][1] + (FORM[i][1] - FLAT[i][1]) * t).toFixed(1);
+  // Wireframe of the FINISHED part (the blueprint the metal will fill in)
+  (function () {
+    var d = '', i;
+    d += 'M' + FORM.map(function (q) { return pt(q[0], q[1]); }).join(' L');
+    d += ' M' + FORM.map(function (q) { return pt(q[0] + DX, q[1] + DY); }).join(' L');
+    for (i = 0; i < 6; i++) d += ' M' + pt(FORM[i][0], FORM[i][1]) + ' L' + pt(FORM[i][0] + DX, FORM[i][1] + DY);
+    wire.setAttribute('d', d);
+  })();
+
+  // Part geometry for a given forming amount (0 flat .. 1 formed), x offset and impact highlight
+  function buildPart(form, slideX, hit) {
+    var P = FLAT.map(function (q, i) { return [lerp(q[0], FORM[i][0], form) + slideX, lerp(q[1], FORM[i][1], form)]; });
+    var D = function (q) { return [q[0] + DX, q[1] + DY]; };
+    var quad = function (a, b, c, d) { return 'M' + pt(a[0], a[1]) + ' L' + pt(b[0], b[1]) + ' L' + pt(c[0], c[1]) + ' L' + pt(d[0], d[1]) + ' Z'; };
+    var order = [3, 2, 1, 0, 4], i, ds = [];
+    for (i = 0; i < 5; i++) {
+      var a = P[i], b = P[i + 1], dxs = b[0] - a[0], dys = b[1] - a[1], len = Math.hypot(dxs, dys) || 1;
+      var k = (dys / len) * LIGHT[0] + (-dxs / len) * LIGHT[1];
+      if (i === 2) k += hit * 0.35;
+      var d = quad(a, b, D(b), D(a));
+      F[i].setAttribute('d', d); F[i].setAttribute('fill', shade(0.22 + 0.82 * Math.max(0, k)));
+      F[i].setAttribute('stroke', 'rgba(255,255,255,.28)'); F[i].setAttribute('stroke-width', '0.8');
+      CL[i].setAttribute('d', d);
     }
-    return d;
+    var e = P[5], ecap = quad(e, D(e), [e[0] + DX, e[1] + DY + T], [e[0], e[1] + T]);
+    F[5].setAttribute('d', ecap); F[5].setAttribute('fill', shade(0.3)); CL[5].setAttribute('d', ecap);
+    var front = 'M' + P.map(function (q) { return pt(q[0], q[1]); }).join(' L') + ' L' +
+      P.slice().reverse().map(function (q) { return pt(q[0], q[1] + T); }).join(' L') + ' Z';
+    F[6].setAttribute('d', front); F[6].setAttribute('stroke', 'rgba(255,255,255,.5)'); F[6].setAttribute('stroke-width', '0.8'); CL[6].setAttribute('d', front);
+    // pierced holes on the flanges and a slot in the floor
+    var mid = function (a, b) { return [(a[0] + b[0]) / 2 + DX / 2, (a[1] + b[1]) / 2 + DY / 2]; };
+    var m0 = mid(P[0], P[1]), m4 = mid(P[4], P[5]), m2 = mid(P[2], P[3]);
+    [[HO[0], m0], [HO[1], m4], [HO[2], m2]].forEach(function (h) {
+      h[0].setAttribute('cx', n1(h[1][0])); h[0].setAttribute('cy', n1(h[1][1]));
+      h[0].setAttribute('fill', '#0d0f12'); h[0].setAttribute('stroke', 'rgba(255,255,255,.35)'); h[0].setAttribute('stroke-width', '1');
+    });
+    return P;
   }
 
-  function measure() {
-    var r = sec.getBoundingClientRect();
-    var range = sec.offsetHeight - vh;
-    if (range <= 0) return false;
-    tgt = clamp((-r.top) / (range * 0.94), 0, 1);
-    pe = clamp((vh - r.top) / vh, 0, 1);   // 0 = section just entering, 1 = pinned
-    return true;
-  }
+  // Marker + connector positions for the finished part
+  var MK = [
+    [(FORM[0][0] + FORM[1][0]) / 2 + DX / 2, (FORM[0][1] + FORM[1][1]) / 2 + DY / 2],
+    [400, FORM[2][1] + T / 2],
+    [(FORM[4][0] + FORM[5][0]) / 2 + DX / 2, (FORM[4][1] + FORM[5][1]) / 2 + DY / 2]
+  ];
+  mk.forEach(function (m, i) { m.setAttribute('cx', n1(MK[i][0])); m.setAttribute('cy', n1(MK[i][1])); });
+  ln[0].setAttribute('d', 'M' + pt(MK[0][0], MK[0][1]) + ' L' + pt(MK[0][0] - 30, 205) + ' H20');
+  ln[1].setAttribute('d', 'M' + pt(MK[1][0], MK[1][1]) + ' V396');
+  ln[2].setAttribute('d', 'M' + pt(MK[2][0], MK[2][1]) + ' L' + pt(MK[2][0] + 30, 205) + ' H780');
+  flash.setAttribute('cx', n1(400 + DX / 2)); flash.setAttribute('cy', n1(326 + DY / 2));
 
-  function render(p) {
-    var mobile = mq.matches;
+  /* ---------- static (finished) state ---------- */
+  var finalPart = function () { buildPart(1, 0, 0); };
+  finalPart();
 
-    // Scene 1 — statement: words slide in, staggered, at slightly different speeds
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (rm && rm.matches) return;
+
+  /* ---------- scenes ---------- */
+  var mq = window.matchMedia('(max-width: 899px)');
+  var vh = window.innerHeight, vw = window.innerWidth;
+
+  function sceneTitle(p, pe, mobile) {
     words.forEach(function (w, i) {
       var a = 0.5 + i * 0.12, e = ease(seg(pe, a, a + 0.38));
       w.style.transform = 'translate3d(' + ((1 - e) * (i % 2 ? 90 : -90)) + 'px,0,0)';
       w.style.opacity = e;
     });
-    var up = ease(seg(p, 0.16, 0.30));
-    var tY = -(vh / 2 - (mobile ? 158 : 196)) * up;
-    var tS = 1 - up * (mobile ? 0.45 : 0.58);
-    var tOp = (1 - up * 0.42) * (1 - seg(p, 0.92, 0.96));
+    var up = ease(seg(p, 0.10, 0.22));
+    var tY = -(vh / 2 - (mobile ? 158 : 196)) * up, tS = 1 - up * (mobile ? 0.45 : 0.58);
     title.style.transform = 'translateY(calc(-50% + ' + tY.toFixed(1) + 'px)) scale(' + tS.toFixed(3) + ')';
-    title.style.opacity = tOp;
+    title.style.opacity = (1 - up * 0.42) * (1 - seg(p, 0.88, 0.93));
+  }
 
-    // Scene 2 — blueprint draws itself, slight 3D turn
-    var stageIn = ease(seg(p, 0.22, 0.30));
-    var out = ease(seg(p, 0.93, 0.98));
-    var draw = ease(seg(p, 0.26, 0.40));
-    var rot = (1 - ease(seg(p, 0.24, 0.46))) * -16;
-    var shake = seg(p, 0.605, 0.62) * (1 - seg(p, 0.62, 0.66)) * 3.5 * Math.sin(p * 1400);
-    stage.style.opacity = stageIn * (1 - out);
-    stage.style.transform = 'translate(-50%,-50%) translate3d(0,' + (shake - out * 50).toFixed(2) + 'px,0) perspective(1300px) rotateY(' + rot.toFixed(2) + 'deg)';
-    outline.style.strokeDashoffset = (1 - draw).toFixed(4);
-    var ghost = 1 - ease(seg(p, 0.64, 0.74));
-    outline.style.opacity = ghost;
-    dims.forEach(function (g) { if (g) g.style.opacity = 0.9 * ease(seg(p, 0.36, 0.42)) * ghost; });
+  function sceneDesign(p) {
+    var draw = ease(seg(p, 0.17, 0.34));
+    wire.style.strokeDashoffset = (1 - draw).toFixed(4);
+    // wireframe stays as a faint overlay once the metal fills it in
+    var settled = ease(seg(p, 0.60, 0.70));
+    wire.style.opacity = lerp(1, 0.32, settled);
+    var dimIn = ease(seg(p, 0.30, 0.37)), dimOut = ease(seg(p, 0.88, 0.93));
+    dims.forEach(function (g) { if (g) g.style.opacity = 0.85 * dimIn * (1 - dimOut); });
+  }
 
-    // Scene 3 — the press
-    var dieIn = ease(seg(p, 0.43, 0.48)) * (1 - ease(seg(p, 0.69, 0.75)));
-    dies.forEach(function (d) { d.style.opacity = dieIn; });
-    var s = ease(seg(p, 0.48, 0.62));
-    var retract = ease(seg(p, 0.625, 0.70));
-    var ty = -130 * (1 - s) - 130 * retract;
+  function scenePress(p) {
+    var diesIn = ease(seg(p, 0.34, 0.38)) * (1 - ease(seg(p, 0.68, 0.73)));
+    dies.forEach(function (d) { d.style.opacity = diesIn; });
+
+    var slide = ease(seg(p, 0.37, 0.45));                  // sheet enters
+    var sheetIn = ease(seg(p, 0.36, 0.40));
+    var descent = seg(p, 0.48, 0.58);                      // anticipation .45–.48, then ease-in descent
+    var s = descent * descent * (2 - descent);             // accelerate, then brake at contact
+    s = Math.pow(descent, 2.1);
+    var retract = ease(seg(p, 0.61, 0.69));
+    var ty = -96 * (1 - s) - 96 * retract;
     dieUp.style.transform = 'translate(0,' + ty.toFixed(1) + 'px)';
-    var form = ease(seg(s, 0.4, 1));
-    var dstr = pathAt(form);
-    part.setAttribute('d', dstr); sheen.setAttribute('d', dstr);
-    part.style.opacity = ease(seg(p, 0.42, 0.46));
-    if (grad) {
-      var gx = -200 + ease(seg(p, 0.70, 0.82)) * 1000;
-      grad.setAttribute('x1', gx.toFixed(0)); grad.setAttribute('x2', (gx + 150).toFixed(0));
-    }
 
-    // Scene 4 — three principles
+    var form = clamp(((96 * s) - 14) / 82, 0, 1);          // metal follows the punch once touched
+    form = ease(form);
+    var hit = bump(p, 0.575, 0.59, 0.62);                  // impact highlight
+    buildPart(form, -460 * (1 - slide), hit);
+    partG.style.opacity = sheetIn;
+
+    flash.style.opacity = (0.95 * bump(p, 0.572, 0.585, 0.605)).toFixed(3);
+    flash.setAttribute('r', (28 + 30 * seg(p, 0.572, 0.6)).toFixed(1));
+
+    var gx = -300 + ease(seg(p, 0.69, 0.80)) * 1100;       // light sweeps over the finished metal
+    sheen.setAttribute('transform', 'translate(' + gx.toFixed(0) + ' 0) skewX(-22)');
+    sheen.style.opacity = seg(p, 0.69, 0.72) * (1 - seg(p, 0.78, 0.80));
+  }
+
+  function sceneStage(p) {
+    var inn = ease(seg(p, 0.14, 0.22)), out = ease(seg(p, 0.90, 0.97));
+    var rot = (1 - ease(seg(p, 0.16, 0.42))) * -15 - ease(seg(p, 0.70, 0.90)) * 5;
+    var shake = bump(p, 0.576, 0.584, 0.62) * 4.5 * Math.sin(p * 2400);
+    var mv = out * Math.min(vw * 0.18, 220);
+    stage.style.opacity = inn * (1 - out);
+    stage.style.transform = 'translate(-50%,-50%) translate3d(' + mv.toFixed(1) + 'px,' + shake.toFixed(2) + 'px,0) scale(' + (1 - out * 0.15).toFixed(3) + ') perspective(1300px) rotateY(' + rot.toFixed(2) + 'deg)';
+  }
+
+  function scenePrinciples(p) {
+    var fade = 1 - ease(seg(p, 0.89, 0.93));
     for (var i = 0; i < 3; i++) {
-      var a = 0.74 + i * 0.05;
+      var a = 0.72 + i * 0.05;
       var l = ease(seg(p, a, a + 0.04)), m = ease(seg(p, a, a + 0.02)), n = ease(seg(p, a + 0.02, a + 0.07));
-      var fade = 1 - out;
-      if (lines[i]) { lines[i].style.strokeDashoffset = (1 - l).toFixed(4); lines[i].style.opacity = fade; }
-      if (marks[i]) { marks[i].style.opacity = m * fade; }
-      if (notes[i]) { notes[i].style.opacity = n * fade; notes[i].style.transform = 'translateY(' + ((1 - n) * 10).toFixed(1) + 'px)'; }
+      ln[i].style.strokeDashoffset = (1 - l).toFixed(4); ln[i].style.opacity = fade;
+      mk[i].style.opacity = m * fade;
+      mk[i].setAttribute('r', (6 + 2 * Math.sin(seg(p, a, a + 0.06) * Math.PI)).toFixed(2));
+      notes[i].style.opacity = n * fade;
+      notes[i].style.transform = 'translateY(' + ((1 - n) * 12).toFixed(1) + 'px)';
     }
+  }
 
-    // Scene 5 — hand over to the next section
-    outro.style.opacity = 1;
-    sub.style.opacity = ease(seg(p, 0.94, 0.97));
-    var nx = ease(seg(p, 0.955, 0.99));
+  function sceneHandover(p) {
+    sub.style.opacity = ease(seg(p, 0.92, 0.95));
+    var nx = ease(seg(p, 0.93, 0.97));
     nxt.style.opacity = nx;
     nxt.style.transform = 'translateY(' + ((1 - nx) * 16).toFixed(1) + 'px)';
-    if (drop) drop.style.transform = 'translateX(-50%) scaleY(' + ease(seg(p, 0.965, 1)).toFixed(3) + ')';
+    if (drop) drop.style.transform = 'translateX(-50%) scaleY(' + ease(seg(p, 0.97, 1)).toFixed(3) + ')';
   }
 
-  // Ease the animation toward the scroll position so wheel notches and
-  // trackpad flicks glide instead of stepping.
-  function frame() {
-    if (!measure()) { ticking = false; return; }
+  /* ---------- driver ---------- */
+  var cur = null, tgt = 0, pe = 0, running = false, last = 0;
+  function measure() {
+    var r = sec.getBoundingClientRect(), range = sec.offsetHeight - vh;
+    if (range <= 0) return false;
+    tgt = clamp((-r.top) / (range * 0.94), 0, 1);
+    pe = clamp((vh - r.top) / vh, 0, 1);
+    return true;
+  }
+  function render(p) {
+    var mobile = mq.matches;
+    sceneTitle(p, pe, mobile); sceneStage(p); sceneDesign(p); scenePress(p); scenePrinciples(p); sceneHandover(p);
+  }
+  function frame(t) {
+    if (!measure()) { running = false; return; }
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
     if (cur === null) cur = tgt;
     var d = tgt - cur;
-    cur = Math.abs(d) < 0.0004 ? tgt : cur + d * 0.14;
+    // frame-time aware smoothing (~90 ms time constant) — same feel at 60 and 120 Hz
+    cur = Math.abs(d) < 0.0004 ? tgt : cur + d * (1 - Math.exp(-dt / 0.09));
     render(cur);
-    if (cur !== tgt) requestAnimationFrame(frame); else ticking = false;
+    if (cur !== tgt) requestAnimationFrame(frame); else { running = false; last = 0; }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  function onResize() { vh = window.innerHeight; cur = null; onScroll(); }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
+  outro.style.opacity = 1;
   sec.classList.add('pp-js');
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onResize);
-  vh = window.innerHeight;
-  onScroll();
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', function () { vh = window.innerHeight; vw = window.innerWidth; cur = null; kick(); });
+  window.__ppFinal = function () { return { parts: F.concat(CL, HO).map(function (e) { return [e.id, e.getAttribute('d'), e.getAttribute('fill'), e.getAttribute('cx'), e.getAttribute('cy')]; }) }; };
+  kick();
 })();
