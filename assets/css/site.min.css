@@ -116,3 +116,54 @@
 
 /* case-study video: never crop; frame shape follows the video */
 .cs-video { object-fit: contain; background: #0c0d0f; }
+
+/* ===== Partnership Principles — "Engineering in Motion" ===== */
+.pp { position: relative; background: #121316; border-bottom: 1px solid #26292f; color: #fff; }
+.pp-pin { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 88px 20px 72px; }
+.pp-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(46,123,224,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(46,123,224,.07) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%); }
+.pp-title { position: relative; margin: 0; text-align: center; font-family: var(--font-display, "Barlow Semi Condensed", sans-serif); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; line-height: .94; font-size: clamp(36px, 7.4vw, 96px); text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+.pp-w { display: block; }
+.pp-w > span { display: inline-block; will-change: transform, opacity; }
+.pp-blue { color: #2E7BE0; }
+.pp-stage { position: relative; width: min(100%, 860px); }
+.pp-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pp-die, .pp-outline { display: none; }
+.pp-dim, .pp-dim-txt { opacity: .55; }
+.pp-sheen { opacity: 0; }
+.pp-mk { fill: #2E7BE0; stroke: rgba(46,123,224,.35); stroke-width: 8; }
+.pp-notes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: 1fr; }
+.pp-note { border-left: 2px solid #2E7BE0; padding-left: 14px; }
+.pp-note .tech { display: block; color: #2E7BE0; margin-bottom: 4px; }
+.pp-note b { display: block; font-family: var(--font-display, "Barlow Semi Condensed", sans-serif); font-weight: 700; font-size: 19px; line-height: 1.2; color: #fff; }
+.pp-outro { text-align: center; max-width: 760px; position: relative; }
+.pp-sub { margin: 0 0 14px; color: #aab0ba; font-size: 16px; line-height: 1.5; }
+.pp-next { margin: 0; font-family: var(--font-display, "Barlow Semi Condensed", sans-serif); font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 5.6vw, 64px); line-height: 1; letter-spacing: -.01em; }
+@media (min-width: 900px) { .pp-notes { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+
+/* scroll-driven (JS adds .pp-js; never used with reduced motion) */
+.pp-js { height: 470vh; }
+.pp-js .pp-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; }
+.pp-js .pp-title { position: absolute; left: 0; right: 0; top: 50%; padding: 0 16px; transform: translateY(-50%); will-change: transform, opacity; }
+.pp-js .pp-stage { position: absolute; left: 50%; top: 52%; width: min(92vw, 860px); transform: translate(-50%, -50%); opacity: 0; will-change: transform, opacity; }
+.pp-js .pp-die { display: block; opacity: 0; }
+.pp-js .pp-outline { display: block; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pp-js .pp-part, .pp-js .pp-mk, .pp-js .pp-dim, .pp-js .pp-dim-txt { opacity: 0; }
+.pp-js .pp-ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pp-js .pp-sheen { opacity: 1; }
+.pp-js .pp-notes { display: block; margin: 0; position: absolute; left: 0; right: 0; top: 100%; padding-top: 16px; }
+.pp-js .pp-note { opacity: 0; margin-bottom: 12px; }
+.pp-js .pp-note b { font-size: 17px; }
+.pp-js .pp-outro { position: absolute; left: 50%; top: 50%; width: min(92vw, 760px); transform: translate(-50%, -50%); opacity: 0; }
+.pp-js .pp-sub, .pp-js .pp-next { opacity: 0; }
+@media (max-width: 899px) { .pp-js .pp-ln { display: none; } .pp-js .pp-stage { top: 40%; } .pp-js { height: 420vh; } }
+@media (min-width: 900px) {
+  .pp-js .pp-notes { position: absolute; inset: 0; padding: 0; }
+  .pp-js .pp-note { position: absolute; margin: 0; border-left: 0; padding-left: 0; width: 33%; }
+  .pp-js .pp-n0 { left: 2.5%; bottom: calc(58% + 10px); }
+  .pp-js .pp-n2 { right: 2.5%; bottom: calc(58% + 10px); text-align: right; }
+  .pp-js .pp-n1 { left: 50%; top: calc(89.5% + 12px); width: 40%; text-align: center; margin-left: -20%; }
+  .pp-js .pp-note b { font-size: 20px; }
+}
+
+.pp-lines { display: none; }
+.pp-js .pp-lines { display: inline; }

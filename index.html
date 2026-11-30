@@ -38,7 +38,7 @@
     <!-- Google Fonts -->
     <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.min.css?v=20261129">
+    <link rel="stylesheet" href="assets/css/site.min.css?v=20261130">
     <!-- External Custom CSS -->
     <link rel="stylesheet" href="assets/css/tailwind.css?v=20261102b">
     <link rel="stylesheet" href="assets/css/motion.css?v=20261124">
@@ -273,97 +273,95 @@
 </section>
 
 <!-- =========================================================
-     SECTION 2: PARTNERSHIP PRINCIPLES (DARK INDUSTRIAL)
+     PARTNERSHIP PRINCIPLES — "ENGINEERING IN MOTION"
+     Scroll-driven: statement > blueprint > stamping > 3 principles > next section.
+     Works as a plain static section without JS or with reduced motion.
 ========================================================= -->
 
-<section class="relative w-full overflow-hidden bg-[#121316] border-b border-neutral-800 sp-section">
-    <div class="relative z-10 w-full max-w-6xl mx-auto space-y-16 sp-container">
+<section class="pp" id="principles" aria-labelledby="pp-title">
+  <div class="pp-pin">
 
-        <!-- Partnership Principles Header & Top Statement Text -->
-        <div class="max-w-4xl mx-auto text-center space-y-4" data-reveal-stagger>
-            <div class="flex items-center justify-center gap-3">
-                <span class="w-10 h-px bg-[#2E7BE0]"></span>
-                <span class="text-[#2E7BE0] font-bold uppercase tracking-[0.2em] text-xs">Partnership Principles</span>
-                <span class="w-10 h-px bg-[#2E7BE0]"></span>
-            </div>
-            
-            <p class="text-base sm:text-lg font-medium text-neutral-300 leading-relaxed pt-2 mx-auto">
-                Whether you need a dedicated stamping partner, additional production capacity, or a manufacturer capable of taking a component through multiple processes, 
-                <span class="text-white font-bold">Reliant is built to be part of the solution.</span>
-            </p>
-            <div class="w-16 h-0.5 bg-[#2E7BE0] mx-auto mt-4"></div>
-        </div>
+    <div class="pp-grid" aria-hidden="true"></div>
 
-        <!-- Partnership Principles Grid (Reliability -> Flexibility -> Capability) -->
-        <div class="border-y border-neutral-800 divide-y md:divide-y-0 md:divide-x divide-neutral-800 grid grid-cols-1 md:grid-cols-3 bg-[#16181d] overflow-hidden shadow-xl">
+    <h2 class="pp-title" id="pp-title">
+      <span class="pp-w"><span>Production</span></span>
+      <span class="pp-w"><span>isn&rsquo;t</span></span>
+      <span class="pp-w pp-blue"><span>one-size-fits-all.</span></span>
+    </h2>
 
-            <!-- 01 / RELIABILITY -->
-            <div class="p-8 md:p-10">
-                <div class="flex items-start gap-4">
-                    <div class="shrink-0 w-11 h-11 border border-[#2E7BE0]/40 bg-[#2E7BE0]/10 flex items-center justify-center text-[#2E7BE0]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 3l7 4v5c0 4.5-2.8 7.7-7 9-4.2-1.3-7-4.5-7-9V7l7-4z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#2E7BE0] mb-1 tech">01 / Reliability</div>
-                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Consistency You Can Build On</h3>
-                        <p class="text-sm leading-relaxed text-neutral-400">
-                            Production partners need dependable results from the first run through ongoing volume. Reliable processes and repeatable production are essential to keeping your program on track.
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <div class="pp-stage">
+      <svg class="pp-svg" viewBox="0 0 800 440" role="img" aria-label="A flat steel sheet being formed into a hat-shaped stamped component by a press">
+        <defs>
+          <linearGradient id="ppSteel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#aab3c0"/><stop offset="1" stop-color="#6d7684"/>
+          </linearGradient>
+          <linearGradient id="ppDie" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a2e35"/><stop offset="1" stop-color="#17191d"/>
+          </linearGradient>
+          <linearGradient id="ppSheen" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="-50" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
 
-            <!-- 02 / FLEXIBILITY -->
-            <div class="p-8 md:p-10">
-                <div class="flex items-start gap-4">
-                    <div class="shrink-0 w-11 h-11 border border-[#2E7BE0]/40 bg-[#2E7BE0]/10 flex items-center justify-center text-[#2E7BE0]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 7h16M4 12h10M4 17h16"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 10l3 2-3 2"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#2E7BE0] mb-1 tech">02 / Flexibility</div>
-                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Built Around Your Requirements</h3>
-                        <p class="text-sm leading-relaxed text-neutral-400">
-                            Every component and production program is different. Our combination of engineering, tooling, production, and secondary operations allows us to adapt to the needs of the job.
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <!-- blueprint dimension lines -->
+        <g class="pp-dim" fill="none" stroke="#2E7BE0" stroke-width="1">
+          <path d="M230 214 V196 M570 214 V196 M230 204 H570" />
+          <path d="M230 204 l10 -4 v8 z M570 204 l-10 -4 v8 z" fill="#2E7BE0" stroke="none"/>
+          <path d="M612 250 H636 M612 330 H636 M624 250 V330" />
+          <path d="M624 250 l-4 10 h8 z M624 330 l-4 -10 h8 z" fill="#2E7BE0" stroke="none"/>
+          <path d="M162 250 H190 M176 250 V262 M162 262 H190" stroke-dasharray="2 3"/>
+        </g>
+        <g class="pp-dim-txt" fill="#6f9fe0" font-size="13" text-anchor="middle">
+          <text x="400" y="190">A</text>
+          <text x="650" y="294">B</text>
+          <text x="176" y="282">t</text>
+        </g>
 
-            <!-- 03 / CAPABILITY -->
-            <div class="p-8 md:p-10">
-                <div class="flex items-start gap-4">
-                    <div class="shrink-0 w-11 h-11 border border-[#2E7BE0]/40 bg-[#2E7BE0]/10 flex items-center justify-center text-[#2E7BE0]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 19h16M6 16V8M10 16V5M14 16V9M18 16V3"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#2E7BE0] mb-1 tech">03 / Capability</div>
-                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">More Capability Under One Roof</h3>
-                        <p class="text-sm leading-relaxed text-neutral-400">
-                            Stamping, blanking, tooling, welding, and secondary assembly give customers access to multiple manufacturing processes through a single production partner.
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <!-- lower die -->
+        <g class="pp-die pp-die-low">
+          <path d="M150 256 L298 256 L323 338 L477 338 L502 256 L650 256 L650 420 L150 420 Z" fill="url(#ppDie)" stroke="#3a4049" stroke-width="1.5"/>
+        </g>
 
-        </div>
+        <!-- blueprint outline of finished part (draws itself) -->
+        <path class="pp-outline" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="#2E7BE0" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
 
-        <!-- Transition into Process -->
-        <div class="flex justify-center pt-4">
-            <div class="flex flex-col items-center gap-2">
-                <span class="text-[9px] font-bold uppercase tracking-[0.25em] text-neutral-500">How We Build It</span>
-                <span class="w-px h-8 bg-gradient-to-b from-[#2E7BE0]/60 to-transparent"></span>
-            </div>
-        </div>
+        <!-- the sheet -> formed part -->
+        <path class="pp-part" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="url(#ppSteel)" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt"/>
+        <path class="pp-sheen" d="M230 250 L300 250 L325 330 L475 330 L500 250 L570 250" fill="none" stroke="url(#ppSheen)" stroke-width="12" stroke-linejoin="round"/>
 
+        <!-- upper die / punch -->
+        <g class="pp-die pp-die-up">
+          <path d="M150 90 L650 90 L650 244 L502 244 L477 322 L323 322 L298 244 L150 244 Z" fill="url(#ppDie)" stroke="#3a4049" stroke-width="1.5"/>
+          <rect x="150" y="90" width="500" height="26" fill="#1e2127" stroke="#3a4049" stroke-width="1.5"/>
+        </g>
+
+        <!-- principle markers -->
+        <g class="pp-marks">
+          <circle class="pp-mk" data-i="0" cx="262" cy="250" r="6"/>
+          <circle class="pp-mk" data-i="1" cx="400" cy="336" r="6"/>
+          <circle class="pp-mk" data-i="2" cx="538" cy="250" r="6"/>
+        </g>
+        <!-- connector lines -->
+        <g class="pp-lines" fill="none" stroke="#2E7BE0" stroke-width="1.5" stroke-linejoin="round">
+          <path class="pp-ln" data-i="0" d="M262 250 L205 185 H20"  pathLength="1"/>
+          <path class="pp-ln" data-i="1" d="M400 336 V392"          pathLength="1"/>
+          <path class="pp-ln" data-i="2" d="M538 250 L595 185 H780" pathLength="1"/>
+        </g>
+      </svg>
+
+      <ol class="pp-notes">
+        <li class="pp-note pp-n0" data-i="0"><span class="tech">01 / Reliability</span><b>Consistency you can build on.</b></li>
+        <li class="pp-note pp-n1" data-i="1"><span class="tech">02 / Flexibility</span><b>Built around your requirements.</b></li>
+        <li class="pp-note pp-n2" data-i="2"><span class="tech">03 / Capability</span><b>More manufacturing capability under one roof.</b></li>
+      </ol>
     </div>
+
+    <div class="pp-outro">
+      <p class="pp-sub">Different requirements. Different challenges. One manufacturing partner.</p>
+      <p class="pp-next">How we make it happen.</p>
+    </div>
+
+  </div>
 </section>
 
 <!-- =========================================================
@@ -895,6 +893,7 @@
   </footer>
 
 <script src="assets/js/videos.js?v=20261129"></script>
+<script src="assets/js/principles.js?v=20261130" defer></script>
 <script src="assets/js/home-form.js?v=20261102b" defer></script>
 <script src="assets/js/site.js?v=20261102b" defer></script>
 <script src="assets/js/motion.js?v=20261117a" defer></script>
