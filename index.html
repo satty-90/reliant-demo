@@ -38,7 +38,7 @@
     <!-- Google Fonts -->
     <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.min.css?v=20261222">
+    <link rel="stylesheet" href="assets/css/site.min.css?v=20261222b">
     <!-- External Custom CSS -->
     <link rel="stylesheet" href="assets/css/tailwind.css?v=20261102b">
     <link rel="stylesheet" href="assets/css/motion.css?v=20261124">
@@ -580,52 +580,33 @@
 <!-- =========================================================
      2026 WINS (client stats sheet; figures counted up on view)
 ========================================================= -->
-<section class="wins sp-section" id="wins" aria-labelledby="wins-title">
-  <div class="max-w-7xl mx-auto sp-container">
+<section class="wins" id="wins" aria-labelledby="wins-title">
+  <div class="max-w-7xl mx-auto sp-container wins-inner">
 
     <header class="wins-head" data-reveal>
       <p class="wins-eyebrow">2026 wins</p>
       <h2 id="wins-title" class="wins-title">A year of growth, production, quality and measurable impact.</h2>
     </header>
 
-    <div class="wins-group" data-reveal>
-      <p class="wins-label">Customer &amp; business growth</p>
-      <div class="wins-row wins-row--3">
-        <div class="win"><b class="win-n" data-count="3">3</b><span class="win-l">Significant new customers earned</span></div>
-        <div class="win"><b class="win-n" data-count="5">5</b><span class="win-l">Significant program awards</span></div>
-        <div class="win"><b class="win-n" data-count="2">2</b><span class="win-l">Significant new markets entered</span></div>
+    <div class="wins-grid" data-reveal>
+      <div class="win"><b class="win-n" data-count="3">3</b><span class="win-l">Significant new customers earned</span></div>
+      <div class="win"><b class="win-n" data-count="5">5</b><span class="win-l">Significant program awards</span></div>
+      <div class="win"><b class="win-n" data-count="2">2</b><span class="win-l">Significant new markets entered</span></div>
+      <div class="win win--scrap">
+        <b class="win-n" data-count="3" data-unit="%">3<small>%</small></b>
+        <span class="win-l">Scrap rate, down from 10%</span>
+        <span class="scrap-bar" role="img" aria-label="Customer scrap rate reduced from 10 percent to 3 percent through Reliant's process"><i class="scrap-fill scrap-from"></i><i class="scrap-fill scrap-to"></i></span>
       </div>
+
+      <div class="win"><b class="win-n" data-count="15" data-unit="M">15<small>M</small></b><span class="win-l">Parts shipped</span></div>
+      <div class="win"><b class="win-n" data-count="18.4" data-dec="1" data-unit="M">18.4<small>M</small></b><span class="win-l">Pounds of steel processed</span></div>
+      <div class="win"><b class="win-n" data-count="1.76" data-dec="2" data-unit=" PPM">1.76<small> PPM</small></b><span class="win-l">Customer PPM / reject rate</span></div>
+      <div class="win"><b class="win-n" data-count="99.3" data-dec="1" data-unit="%">99.3<small>%</small></b><span class="win-l">Avg. customer scorecard</span></div>
     </div>
 
-    <div class="wins-group" data-reveal>
-      <p class="wins-label">Manufacturing performance</p>
-      <div class="wins-row wins-row--2 wins-row--big">
-        <div class="win"><b class="win-n" data-count="15" data-unit=" million">15<small> million</small></b><span class="win-l">Parts shipped</span></div>
-        <div class="win"><b class="win-n" data-count="18.4" data-dec="1" data-unit=" million">18.4<small> million</small></b><span class="win-l">Pounds of steel processed</span></div>
-      </div>
-    </div>
-
-    <div class="wins-group" data-reveal>
-      <p class="wins-label">Quality &amp; customer performance</p>
-      <div class="wins-row wins-row--2">
-        <div class="win"><b class="win-n" data-count="1.76" data-dec="2" data-unit=" PPM">1.76<small> PPM</small></b><span class="win-l">Customer PPM / reject rate</span></div>
-        <div class="win"><b class="win-n" data-count="99.3" data-dec="1" data-unit="%">99.3<small>%</small></b><span class="win-l">Average customer scorecard rating</span></div>
-      </div>
-    </div>
-
-    <div class="wins-group wins-group--split" data-reveal>
-      <div>
-        <p class="wins-label">Customer impact</p>
-        <div class="wins-scrap" role="img" aria-label="Customer scrap rate reduced from 10 percent to 3 percent through Reliant's process">
-          <div class="scrap-row"><span class="scrap-k">Before</span><span class="scrap-bar"><i class="scrap-fill scrap-from"></i></span><span class="scrap-v">10%</span></div>
-          <div class="scrap-row"><span class="scrap-k">With Reliant</span><span class="scrap-bar"><i class="scrap-fill scrap-to"></i></span><span class="scrap-v">3%</span></div>
-        </div>
-        <span class="win-l">Customer scrap rate, reduced through Reliant&rsquo;s process</span>
-      </div>
-      <div class="wins-next">
-        <p class="wins-label">2027: a year of significant expansion</p>
-        <p>Reliant is preparing for a significant next phase of growth in 2027. We will expand production capacity, capabilities, facility space, and our workforce, while investing in automation, leading-edge technology, and forward-thinking processes to build a smarter, stronger operation for the future.</p>
-      </div>
+    <div class="wins-next" data-reveal>
+      <p class="wins-next-k">2027: a year of significant expansion</p>
+      <p class="wins-next-t">More production capacity, capabilities, facility space and people, backed by investment in automation and leading-edge technology.</p>
     </div>
 
   </div>
