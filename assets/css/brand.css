@@ -294,3 +294,20 @@
   .wins-next-k { display: block; margin-bottom: 6px; white-space: normal; }
   .wins-next-t { font-size: 14px; }
 }
+
+/* ===== 2026 wins: recap video button + modal ===== */
+.wins-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.wins-play { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); font-family: var(--font-display, "Barlow Semi Condensed", sans-serif); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.wins-play:hover, .wins-play:focus-visible { background: #fff; color: #0b4fae; outline: none; }
+.wins-play[hidden] { display: none; }
+.wins-modal { border: 1px solid rgba(255,255,255,.22); background: #080a0e; padding: 0; width: min(1100px, 94vw); max-width: none; max-height: 94vh; overflow: visible; margin: auto; }
+.wins-modal::backdrop { background: rgba(4,6,10,.86); }
+.wins-modal video { display: block; width: 100%; max-height: 88vh; background: #080a0e; filter: none !important; margin: 0 auto; }
+.wins-x { position: absolute; right: 0; top: -48px; width: 44px; height: 44px; display: grid; place-items: center; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); font-size: 28px; line-height: 1; cursor: pointer; }
+.wins-x:hover, .wins-x:focus-visible { background: #fff; color: #0b4fae; outline: none; }
+@media (max-width: 767px) {
+  .wins-head-row { display: block; }
+  .wins-play { margin-top: 12px; min-height: 44px; padding: 0 16px; font-size: 12px; }
+  .wins-modal { width: auto; max-width: 94vw; }
+  .wins-modal video { width: auto; max-width: 94vw; max-height: 80vh; }
+}

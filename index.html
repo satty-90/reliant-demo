@@ -38,7 +38,7 @@
     <!-- Google Fonts -->
     <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.min.css?v=20261222b">
+    <link rel="stylesheet" href="assets/css/site.min.css?v=20261224">
     <!-- External Custom CSS -->
     <link rel="stylesheet" href="assets/css/tailwind.css?v=20261102b">
     <link rel="stylesheet" href="assets/css/motion.css?v=20261124">
@@ -585,7 +585,13 @@
 
     <header class="wins-head" data-reveal>
       <p class="wins-eyebrow">2026 wins</p>
-      <h2 id="wins-title" class="wins-title">A year of growth, production, quality and measurable impact.</h2>
+      <div class="wins-head-row">
+        <h2 id="wins-title" class="wins-title">A year of growth, production, quality and measurable impact.</h2>
+        <button type="button" class="wins-play" id="wins-play" hidden aria-haspopup="dialog" aria-controls="wins-modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>Watch the 2026 recap</span>
+        </button>
+      </div>
     </header>
 
     <div class="wins-grid" data-reveal>
@@ -611,6 +617,11 @@
 
   </div>
 </section>
+
+<dialog class="wins-modal" id="wins-modal" aria-label="2026 Wins recap video">
+  <button type="button" class="wins-x" id="wins-x" aria-label="Close video">&times;</button>
+  <video id="wins-video" controls playsinline preload="none" data-src="assets/videos/wins-2026.mp4" data-src-mobile="assets/videos/wins-2026-m.mp4" data-poster="assets/images/posters/wins-2026.webp" data-poster-mobile="assets/images/posters/wins-2026-m.webp" aria-label="Animated recap of Reliant's 2026 wins: 3 new customers, 5 program awards, 2 new markets, 15 million parts shipped, 18.4 million pounds of steel processed, 1.76 PPM, 99.3 percent scorecard rating, and customer scrap reduced from 10 to 3 percent."></video>
+</dialog>
 
 <!-- =========================================================
      PROVEN RESULTS (silent case-study video + figures as text)
@@ -935,7 +946,7 @@
 
 <script src="assets/js/videos.js?v=20261129"></script>
 <script src="assets/js/principles.js?v=20261130e" defer></script>
-<script src="assets/js/wins.js?v=20261222" defer></script>
+<script src="assets/js/wins.js?v=20261224" defer></script>
 <script src="assets/js/home-form.js?v=20261102b" defer></script>
 <script src="assets/js/site.js?v=20261102b" defer></script>
 <script src="assets/js/motion.js?v=20261117a" defer></script>

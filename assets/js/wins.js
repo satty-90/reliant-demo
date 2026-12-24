@@ -4,6 +4,28 @@
   'use strict';
   var sec = document.getElementById('wins');
   if (!sec) return;
+
+  /* Recap video: opens in a modal; the file is only requested on click. */
+  var btn = document.getElementById('wins-play'), dlg = document.getElementById('wins-modal'),
+      vid = document.getElementById('wins-video'), x = document.getElementById('wins-x');
+  if (btn && dlg && vid && typeof dlg.showModal === 'function') {
+    btn.hidden = false;
+    var mob = window.matchMedia('(max-width: 767px)');
+    btn.addEventListener('click', function () {
+      var m = mob.matches;
+      var src = vid.getAttribute(m ? 'data-src-mobile' : 'data-src');
+      if (vid.getAttribute('src') !== src) {
+        vid.setAttribute('poster', vid.getAttribute(m ? 'data-poster-mobile' : 'data-poster'));
+        vid.setAttribute('src', src);
+      }
+      dlg.showModal();
+      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+    var close = function () { if (dlg.open) dlg.close(); };
+    x.addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', function () { vid.pause(); btn.focus(); });
+  }
   var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if (rm && rm.matches) return;
   if (!('IntersectionObserver' in window)) return;
